@@ -18,13 +18,15 @@ Run the numerical checks with Node.js 22 or later.
 
 ## Compare designs
 
-1. Start with **Gentle beach** and click **Play**. The cross-section scales vertical surface motion and shows the factor beneath the plot. The gauge history gives surface elevation in centimeters.
+1. Start with **Gentle beach** and click **Play**. Rotate the 3D view and change the basin width, or switch to **Cross-section** for the original plot. The gauge history gives surface elevation in centimeters.
 2. Click **Save as comparison**, then adjust the profile or try **Reflecting basin**. Applying a design restarts both runs on the same clock. Each run uses its own gauge location, so use the same position in meters if comparing two lengths at a fixed physical station.
 3. Click **Export CSV** to download samples recorded so far. The columns give time in seconds, surface elevation in meters, and each gauge’s distance from the inlet. The data includes one sample every 0.1 seconds of simulation time.
 
 Beach start and gauge position are given as percentages of basin length from the inlet. The beach is a linear ramp to a submerged shallow end. A slope of 35:1 means 35 horizontal meters per meter of rise. Input amplitude is the prescribed incident surface excursion from rest. It is half the incident wave height for a fully developed cycle. Wavemaker hardware and stroke are outside the model.
 
 The inlet speed uses **c = √(g h)**. The travel-time estimate integrates **1 / √(g h(x))** from the wavemaker to the gauge. The displayed crest-to-trough value is the span between the lowest and highest sampled gauge elevations so far. It can include multiple waves and reflections.
+
+The 3D view displays the same longitudinal surface and floor across a rectangular width. Width scales still-water volume and inlet wave power. The volume integrates the flat bottom and linear ramp exactly. The inlet and gauge wavelengths solve **ω² = g k tanh(kh)** at the current period and still-water depths. The inlet power estimate is the regular-wave energy density **ρ g H² / 8** times group speed and basin width, with freshwater density 1,000 kg/m³ and wave height **H = 2 × input amplitude**. These calculations are separate design estimates and the live solver remains one-dimensional.
 
 ## Numerical model
 

@@ -16,4 +16,5 @@ jobs:
         with:
           node-version: '24'
       - run: node --check app.mjs
+      - run: node --check basin-view.mjs
       - run: node --test model.test.mjs

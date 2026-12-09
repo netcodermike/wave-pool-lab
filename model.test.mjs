@@ -1,9 +1,40 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { createBasin, depthAt, estimates, forcing, normalizeSettings, PRESETS } from './model.mjs';
+import { createBasin, depthAt, designMetrics, estimates, forcing, G, normalizeSettings, PRESETS, waveKinematics } from './model.mjs';
 
 const gentle = PRESETS['Gentle beach'];
 const flat = { ...gentle, depth: 1, endDepth: 1, length: 84, gauge: 50, period: 8, cycles: 2 };
+
+test('blank settings keep preset defaults and explicit zero amplitude stays off', () => {
+  const result = normalizeSettings({length:'', depth:'  ', period:null, amplitude:0});
+  assert.equal(result.length, gentle.length);
+  assert.equal(result.depth, gentle.depth);
+  assert.equal(result.period, gentle.period);
+  assert.equal(result.amplitude, 0);
+});
+
+test('finite-depth wave kinematics satisfy dispersion and match limiting speeds', () => {
+  for (const [period,depth] of [[3,.25], [3,4], [15,.25], [15,4]]) {
+    const {wavelength,phaseSpeed,groupSpeed} = waveKinematics(period,depth);
+    const k = 2 * Math.PI / wavelength;
+    assert.ok(Math.abs(G * k * Math.tanh(k * depth) - (2 * Math.PI / period) ** 2) < 1e-12);
+    assert.ok(groupSpeed > phaseSpeed / 2 && groupSpeed < phaseSpeed);
+  }
+  const deep = waveKinematics(3, 100);
+  assert.ok(Math.abs(deep.groupSpeed / deep.phaseSpeed - .5) < 1e-12);
+  assert.throws(() => waveKinematics(0,1), RangeError);
+});
+
+test('design metrics integrate section volume and scale total regular-wave power with width', () => {
+  const design = designMetrics(gentle, 12);
+  const wide = designMetrics(gentle,24);
+  assert.equal(design.volume, (40 * 1.6 + 40 * (1.6 + .45) / 2) * 12);
+  assert.equal(wide.volume, 2 * design.volume);
+  assert.equal(wide.wavePower, 2 * design.wavePower);
+  assert.ok(design.gauge.wavelength < design.inlet.wavelength);
+  assert.equal(designMetrics({...flat,amplitude:0},10).wavePower, 0);
+  assert.throws(() => designMetrics(flat,0), RangeError);
+});
 
 test('variable depth stays still with the wavemaker off', () => {
   const basin = createBasin({ ...gentle, amplitude: 0 });
