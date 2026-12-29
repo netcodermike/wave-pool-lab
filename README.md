@@ -41,3 +41,11 @@ The model assumes long waves with small amplitudes in a fully submerged basin. W
 
 - [MIT notes on gravity-wave dispersion and the shallow-water approximation](https://web.mit.edu/fluids-modules/www/potential_flows/LecturesHTML/lec19bu/node5.html)
 - [Clawpack’s one-dimensional shallow-water example with bathymetry](https://www.clawpack.org/gallery/pyclaw/gallery/sill.html)
+
+## Basin design log
+
+Apply a design, then compare volume and wave behavior at the gauge.
+
+Use **Save reading** below the workspace to record up to six results per tab. Name each run, filter unchanged rows or move the last column to the front as a new baseline. Deltas use rounded display values with matching units. Download the full table as an offline HTML report before leaving the page. The report contains your saved text and numbers, so check the contents before sharing. Reloading clears the in-memory notebook.
+
+![Comparison of two readings](docs/notebook.webp)
